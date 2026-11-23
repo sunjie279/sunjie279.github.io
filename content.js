@@ -356,6 +356,7 @@ window.TRANSLATIONS = {
   "role": "博士候选人 @ USTC & SII",
   "location": "中国 · 北京",
   "rednote": "小红书",
+  "linkedin": "领英",
   "bio": "博士候选人 @ <a href=\"https://en.ustc.edu.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">中国科学技术大学</a> · 导师：<strong><a href=\"https://xiangwang1223.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Xiang Wang</a></strong> <span class=\"advisor-scholar\">[<a href=\"https://scholar.google.com/citations?user=HdhaQB0AAAAJ\" target=\"_blank\" rel=\"noopener noreferrer\">Google Scholar</a>]</span>",
   "contactNote": "欢迎交流研究与合作，也欢迎约一次<strong>线下 coffee chat</strong>！可以通过 <a href=\"mailto:sunjie2019@mail.ustc.edu.cn\">sunjie2019@mail.ustc.edu.cn</a> 联系我。",
   "newsTitle": "📰 近期动态",
