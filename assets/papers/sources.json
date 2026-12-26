@@ -71,6 +71,20 @@
     ]
   },
   {
+    "paperId": "dir",
+    "paper": "https://openreview.net/forum?id=Je6lAhmpji",
+    "figure": 1,
+    "page": 3,
+    "description": "DIR policy extrapolation, further training, and the on-policy distillation loop",
+    "sourceVersion": "ICLR 2027 submission",
+    "crop": [
+      108,
+      416.4763,
+      503.9657,
+      548.409
+    ]
+  },
+  {
     "paperId": "dfopd",
     "paper": "https://arxiv.org/abs/2609.14193",
     "figure": 1,
