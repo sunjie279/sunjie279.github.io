@@ -10,4 +10,33 @@
 /* CV additions retain the reference page's spacing and restrained link treatment. */
 .advisor-scholar{white-space:nowrap;font-size:12px}.intro-bio .advisor-scholar a{font-weight:400;text-decoration:underline}.publication-group{margin-bottom:24px}.publication-group-title{font-size:14px;color:var(--muted);font-weight:600;margin:18px 0 10px}.publication-group-title span{font-size:11px;font-weight:400;margin-left:5px}.entry-top h3 a{color:inherit;text-decoration:none}.entry-top h3 a:hover{text-decoration:underline;color:var(--blue)}.entry-bullets{padding-left:17px;margin:5px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}.entry-bullets li+li{margin-top:4px}.award-detail{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}@media(max-width:800px){.entry-bullets{font-size:12.5px}}@media(max-width:400px){.entry-bullets{font-size:12px}}
 
-.news-list{max-height:var(--news-window-height,360px);overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#aebfd0 transparent}.news-list:focus-visible{outline:3px solid #93b5d5;outline-offset:3px}.news-list::-webkit-scrollbar{width:6px}.news-list::-webkit-scrollbar-thumb{background:#aebfd0;border-radius:6px}.news-list::-webkit-scrollbar-track{background:transparent}
+.scroll-window {
+  max-height: var(--window-height, 360px);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #aebfd0 transparent;
+}
+.scroll-window:focus-visible { outline: 3px solid #93b5d5; outline-offset: 3px; }
+.scroll-window::-webkit-scrollbar { width: 6px; }
+.scroll-window::-webkit-scrollbar-thumb { background: #aebfd0; border-radius: 6px; }
+.scroll-window::-webkit-scrollbar-track { background: transparent; }
+
+.publication-group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 18px 0 8px;
+}
+.publication-group-header h3 { margin: 0; }
+.scroll-hint { color: var(--muted); font-size: 12px; }
+.publication-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  row-gap: 10px;
+  padding: 2px 6px 2px 0;
+}
+.publication-window .publication { margin: 0; }

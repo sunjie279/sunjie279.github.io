@@ -2,20 +2,35 @@
   'use strict';
   const originals = new Map(Array.from(document.querySelectorAll('[data-i18n]'), el => [el, el.innerHTML]));
   const list = document.getElementById('publication-list');
-  const newsList = document.querySelector('.news-list');
-  const newsRows = Array.from(newsList.children);
-  function fitNewsWindow() {
-    const style = getComputedStyle(newsList);
-    const rowsHeight = newsRows.slice(0, 6).reduce((sum, row) => sum + row.getBoundingClientRect().height, 0);
-    const frameHeight = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth']
+  const windowSize = 6;
+  const narrowScreen = window.matchMedia('(max-width: 800px)');
+  const firstRows = container => Array.from(container.children).slice(0, windowSize);
+  function fitWindow(container) {
+    const style = getComputedStyle(container);
+    const gap = parseFloat(style.rowGap) || 0;
+    let height = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth']
       .reduce((sum, key) => sum + parseFloat(style[key]), 0);
-    const height = `${rowsHeight + frameHeight}px`;
-    if (newsList.style.getPropertyValue('--news-window-height') !== height) {
-      newsList.style.setProperty('--news-window-height', height);
+    // Keep the paper window and its heading in view on phones. Always fit one full card.
+    const compact = narrowScreen.matches && container.classList.contains('publication-window');
+    const limit = compact ? window.innerHeight * 0.82 : Infinity;
+    for (const [index, row] of firstRows(container).entries()) {
+      const next = height + (index ? gap : 0) + row.getBoundingClientRect().height;
+      if (index && next > limit) break;
+      height = next;
+    }
+    if (container.style.getPropertyValue('--window-height') !== `${height}px`) {
+      container.style.setProperty('--window-height', `${height}px`);
     }
   }
-  const newsResizeObserver = new ResizeObserver(fitNewsWindow);
-  newsRows.slice(0, 6).forEach(row => newsResizeObserver.observe(row));
+  const rowObserver = new ResizeObserver(entries => {
+    const containers = new Set(entries.map(entry => entry.target.parentElement));
+    containers.forEach(fitWindow);
+  });
+  function observeWindow(container) {
+    firstRows(container).forEach(row => rowObserver.observe(row));
+    fitWindow(container);
+  }
+  window.addEventListener('resize', () => list.querySelectorAll('.publication-window').forEach(fitWindow));
   let language = 'en';
   let activeFilter = 'all';
   const groups = [
@@ -34,11 +49,21 @@
     return `<article class="publication" id="paper-${p.id}" data-topic="${p.topic}">${visual}<div class="publication-body"><span class="venue">${p.venue}</span> <h4 class="publication-title"><a href="${p.paper}" target="_blank" rel="noopener noreferrer">${p.title}</a></h4><p class="paper-summary">${language === 'zh' ? p.summaryZh : p.summary}</p><div class="paper-links">${links}</div><p class="authors">${p.authors}</p></div></article>`;
   }
   function renderPapers() {
+    rowObserver.disconnect();
     list.innerHTML = groups.map(group => {
       const matching = window.PAPERS.filter(p => p.group === group.id && (activeFilter === 'all' || p.topic === activeFilter));
       if (!matching.length) return '';
-      return `<div class="publication-group" aria-labelledby="group-${group.id}"><h3 class="publication-group-title" id="group-${group.id}">${group[language]} <span>${matching.length}</span></h3>${matching.map(renderPaper).join('')}</div>`;
+      const scrollable = matching.length > windowSize;
+      const hint = language === 'zh' ? '上下滑动查看更多' : 'Scroll for more';
+      const heading = `<h3 class="publication-group-title" id="group-${group.id}">${group[language]} <span>${matching.length}</span></h3>`;
+      const cards = matching.map(renderPaper).join('');
+      if (!scrollable) return `<div class="publication-group">${heading}${cards}</div>`;
+      return `<div class="publication-group">
+        <div class="publication-group-header">${heading}<span class="scroll-hint">↕ ${hint}</span></div>
+        <div class="publication-window scroll-window" role="region" aria-labelledby="group-${group.id}" tabindex="0">${cards}</div>
+      </div>`;
     }).join('');
+    document.querySelectorAll('.scroll-window').forEach(observeWindow);
     updateStatus();
   }
   function updateStatus() {
@@ -67,7 +92,6 @@
     toggle.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
     document.title = lang === 'zh' ? 'Jie Sun · 学术主页' : 'Jie Sun · Academic Homepage';
     renderPapers();
-    fitNewsWindow();
     try { localStorage.setItem('jie-homepage-language', lang); } catch (_) { /* Storage may be disabled. */ }
   }
   document.getElementById('language-toggle').addEventListener('click', () => setLanguage(language === 'en' ? 'zh' : 'en'));

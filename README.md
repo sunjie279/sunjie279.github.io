@@ -8,6 +8,7 @@ A bilingual static academic homepage hosted on GitHub Pages. No build step, depe
 
 - `index.html`: English biography, education, internships, awards, and links.
 - News entries use `datetime="YYYY-MM"` and stay in descending month order as direct children of `.news-list`. The scrollable window fits the first six rows and recalculates when translation or responsive wrapping changes their height. All older entries remain available by scrolling.
+- Each publication group uses the same six-item limit as News. The heading shows the full count for the selected topic. Groups with six or fewer papers display in full. Longer groups scroll independently and fit fewer complete cards on small screens when needed.
 - `content.js`: publications, paper resources, and Chinese translations.
 - `styles.css`: layout and responsive styles.
 - `app.js`: topic filters, language switch, navigation, and paper figure viewer.
